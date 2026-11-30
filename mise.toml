@@ -1,0 +1,5 @@
+# Read by every workflow (jdx/mise-action) as well as locally. java-update.yaml
+# bumps java here and the compiler level in pom.xml together.
+[tools]
+java = "temurin-25"
+maven = "3"

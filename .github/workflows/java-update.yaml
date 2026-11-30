@@ -21,7 +21,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           LATEST=$(curl -fsS https://api.adoptium.net/v3/info/available_releases | jq .most_recent_lts)
-          CURRENT=$(cat .java-version)
+          CURRENT=$(sed -nE 's/^java = "temurin-([0-9]+)"$/\1/p' mise.toml)
           if [ "$LATEST" -le "$CURRENT" ]; then
             echo "Java $CURRENT is current"
             exit 0
@@ -32,7 +32,7 @@ jobs:
             exit 0
           fi
 
-          printf %s "$LATEST" > .java-version
+          sed -i -E "s/^java = \"temurin-$CURRENT\"$/java = \"temurin-$LATEST\"/" mise.toml
           sed -i -E "s#(<maven.compiler.(source|target)>)$CURRENT<#\1$LATEST<#" pom.xml
 
           git config user.name "github-actions[bot]"
@@ -41,6 +41,6 @@ jobs:
           git commit -am "Bump Java from $CURRENT to $LATEST"
           git push origin "$BRANCH"
           gh pr create --title "Bump Java from $CURRENT to $LATEST" \
-            --body "Java $LATEST is the newest Temurin LTS release. Updates \`.java-version\` and the compiler level in \`pom.xml\`. Run the Build Native Installers workflow on this branch before merging to check the packaged apps."
+            --body "Java $LATEST is the newest Temurin LTS release. Updates java in \`mise.toml\` and the compiler level in \`pom.xml\`. Run the Build Native Installers workflow on this branch before merging to check the packaged apps."
           # PRs opened with GITHUB_TOKEN don't trigger CI, but dispatching it does
           gh workflow run ci.yaml --ref "$BRANCH"
