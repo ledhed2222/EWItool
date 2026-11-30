@@ -11,7 +11,7 @@ The latest version may always be downloaded [here](https://github.com/ledhed2222
 
 ## Development
 
-Requires the JDK version in `.java-version` and Maven.
+Requires [mise](https://mise.jdx.dev), which installs the JDK and Maven from `mise.toml` (`mise install`).
 
 ```
 mvn javafx:run   # run the app
@@ -29,7 +29,7 @@ Dependabot opens weekly PRs for Maven dependencies and GitHub Actions; CI must p
 
 ### Bumping Java version
 
-Update `.java-version` and `maven.compiler.source`/`target` in `pom.xml`.
+Update `java` in `mise.toml` and `maven.compiler.source`/`target` in `pom.xml`. The weekly Java Update workflow opens a PR doing both when a newer Temurin LTS ships.
 
 ### Changing icon
 

@@ -24,7 +24,7 @@ Tests must not start the JavaFX toolkit or touch MIDI devices, so they run headl
 ## Versioning and release
 
 - Version lives only in `pom.xml`; `UiMain.APP_VERSION` reads it from the jar manifest (`"dev"` under `javafx:run`).
-- Java version lives in `.java-version` (read by all workflows) and `pom.xml`.
+- Java version lives in `mise.toml` (read by all workflows via `jdx/mise-action`) and `pom.xml`.
 - Pushing a `v*` tag runs `.github/workflows/build-installers.yaml`, which jpackages macOS (signed + notarized), Windows, and Linux installers onto the GitHub release.
 - Don't hardcode dependency versions in workflows or scripts; they read jars from `target/libs` so Dependabot bumps don't break packaging.
 

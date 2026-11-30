@@ -12,12 +12,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Set up JDK
-        uses: actions/setup-java@v6
+      - name: Set up JDK and Maven
+        uses: jdx/mise-action@v5
+
+      - name: Cache Maven repository
+        uses: actions/cache@v6
         with:
-          distribution: temurin
-          java-version-file: .java-version
-          cache: maven
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-
 
       - name: Extract version from pom.xml
         id: version
@@ -118,12 +121,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Set up JDK
-        uses: actions/setup-java@v6
+      - name: Set up JDK and Maven
+        uses: jdx/mise-action@v5
+
+      - name: Cache Maven repository
+        uses: actions/cache@v6
         with:
-          distribution: temurin
-          java-version-file: .java-version
-          cache: maven
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-
 
       - name: Extract version from pom.xml
         id: version
@@ -177,12 +183,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Set up JDK
-        uses: actions/setup-java@v6
+      - name: Set up JDK and Maven
+        uses: jdx/mise-action@v5
+
+      - name: Cache Maven repository
+        uses: actions/cache@v6
         with:
-          distribution: temurin
-          java-version-file: .java-version
-          cache: maven
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-
 
       - name: Extract version from pom.xml
         id: version
